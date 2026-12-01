@@ -1,0 +1,2 @@
+'QuantifiedAffine.universalFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantifiedAffine.widthThree' depends on axioms: [propext, Quot.sound]

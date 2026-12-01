@@ -1,0 +1,41 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Quantified unions of at most three affine systems}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}A Boolean formula with an arbitrary quantifier prefix and at most three affine disjuncts can be decided in polynomial time. A universal bit is covered by a free component or by two forced components with opposite values. A known hardness theorem at four makes the width threshold sharp.\end{abstract}
+\maketitle
+\section{Problem and result}
+Let $Q_1x_1\cdots Q_nx_n$ be a Boolean prefix. The matrix is a disjunction of explicitly given systems of affine equations over $\mathbb F_2$. Eriksson et al. ask about the complexity for two disjuncts in the affine case and, separately, for two 2-CNF disjuncts \cite{source}. We treat the affine case.
+\begin{theorem}
+For at most three affine disjuncts, truth under an arbitrary quantifier prefix can be decided in polynomial time. For each fixed bound of at least four disjuncts the problem is PSPACE-complete.
+\end{theorem}
+\begin{proof}
+Eliminate an innermost bit $x$, writing $y$ for the variables left. Discard each inconsistent system. In a remaining system $Ay+cx=b$, if $c=0$ both bits occur over every $y$ in the affine domain $D=\{Ay=b\}$. Call this component free. Otherwise pivot on a row containing $x$ and substitute in the others. Over the resulting affine domain $D$ the bit is uniquely $f(y)$ for an affine form $f$; the fiber outside $D$ is empty. Call this component forced.
+For $\exists x$ keep the union of all the domains. For $\forall x$ keep every free domain and, for each pair of forced components $i,j$, include
+\[
+ D_i\cap D_j\cap\{y:f_i(y)+f_j(y)=1\}.
+\]
+These sets are affine. The formula is exact pointwise: covering both bits requires either a single free fiber or two opposite singleton fibers. If there are $c$ free and $f$ forced components, the output has at most $c+\binom f2\le c+f\le3$ components, since $f\le3$. For an input of width two the same inequality preserves that bound.
+Consequently the algorithm iterates under arbitrary alternations. At arity zero, truth is equivalent to consistency of any remaining system. An empty union is false. Row reduction after each step retains at most the current number of variables in independent equations per consistent component. For $n\ge1$ and $m$ explicitly supplied initial rows, processing the input takes $O(mn^2)$ field operations; at most $n$ iterations each take $O(n^3)$. The zero-variable case is a direct input scan.
+For the lower bound, Corollary 4.4 of \cite{source} gives PSPACE-hardness for four disjuncts in the equality/pinning language. Its atoms are affine equations, and allowing more disjuncts preserves hardness. Recursive depth-first evaluation uses polynomial space.
+\end{proof}
+\section{An example}
+In coordinates $(y,z,x)$ take the three graphs $x=0$, $x=y$, $x=z$. An existential quantifier accepts every $(y,z)$. A universal quantifier rejects just $(0,0)$. The three opposite-fiber equations are $y=1$, $z=1$, and $y+z=1$; their union gives exactly the same answer. The known lower bound supplies the other side of the complexity threshold. The original 2-CNF branch is a separate problem.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies the universal binary-fiber coverage criterion and the width-three term bound. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5 @@
+name = "quantified_unions_of_affine_systems"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

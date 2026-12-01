@@ -1,0 +1,1 @@
+49608 quantified one-bit checks passed. This is a diagnostic, not the proof.
